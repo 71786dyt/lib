@@ -81,7 +81,7 @@ public:
 
     void display() const override
     {
-        cout << "Тип: Журнал\n"
+        cout << "Тип : Журнал\n"
             << "ID: " << id << "\n"
             << "Название: " << title << "\n"
             << "Номер выпуска: " << issueNumber << "\n"
@@ -107,13 +107,13 @@ public:
 
     void display() const override
     {
-        cout << "Тип: DVD\n"
-            << "ID: " << id << "\n"
-            << "Название: " << title << "\n"
-            << "Режиссёр: " << director << "\n"
-            << "Год: " << year << "\n"
-            << "Длительность: " << duration << " мин.\n"
-            << "Доступность: " << (available ? "доступен" : "выдан") << "\n";
+        cout << "Тип : DVD\n"
+            << "ID : " << id << "\n"
+            << "Название : " << title << "\n"
+            << "Режиссёр : " << director << "\n"
+            << "Год : " << year << "\n"
+            << "Длительность : " << duration << " мин.\n"
+            << "Доступность : " << (available ? "доступен" : "выдан") << "\n";
     }
 
     string getType() const override { return "DVD"; }
@@ -134,16 +134,16 @@ public:
         int year, pages;
 
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Введите название книги: ";
+        cout << "Введите название книги : ";
         getline(cin, title);
-        cout << "Введите автора: ";
+        cout << "Введите автора : ";
         getline(cin, author);
-        cout << "Введите год издания: ";
+        cout << "Введите год издания : ";
         cin >> year;
         cin.ignore();
-        cout << "Введите ISBN: ";
+        cout << "Введите ISBN : ";
         getline(cin, isbn);
-        cout << "Введите количество страниц: ";
+        cout << "Введите количество страниц : ";
         cin >> pages;
 
         items.push_back(make_unique<Book>(nextId++, title, year, author, isbn, pages));
@@ -156,13 +156,13 @@ public:
         int year, issueNumber;
 
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Введите название журнала: ";
+        cout << "Введите название журнала : ";
         getline(cin, title);
-        cout << "Введите издательство: ";
+        cout << "Введите издательство : ";
         getline(cin, publisher);
-        cout << "Введите год выпуска: ";
+        cout << "Введите год выпуска : ";
         cin >> year;
-        cout << "Введите номер выпуска: ";
+        cout << "Введите номер выпуска : ";
         cin >> issueNumber;
 
         items.push_back(make_unique<Magazine>(nextId++, title, year, issueNumber, publisher));
@@ -176,13 +176,13 @@ public:
         int year, duration;
 
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Введите название DVD: ";
+        cout << "Введите название DVD : ";
         getline(cin, title);
-        cout << "Введите режиссёра: ";
+        cout << "Введите режиссёра : ";
         getline(cin, director);
-        cout << "Введите год выпуска: ";
+        cout << "Введите год выпуска : ";
         cin >> year;
-        cout << "Введите длительность (в минутах): ";
+        cout << "Введите длительность (в минутах) : ";
         cin >> duration;
 
         items.push_back(make_unique<DVD>(nextId++, title, year, director, duration));
@@ -193,7 +193,7 @@ public:
     void removeItem()
     {
         int id;
-        cout << "Введите ID материала для удаления: ";
+        cout << "Введите ID материала для удаления : ";
         cin >> id;
 
         auto it = find_if(items.begin(), items.end(),
@@ -218,7 +218,7 @@ public:
     {
         string query;
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Введите название для поиска: ";
+        cout << "Введите название для поиска : ";
         getline(cin, query);
 
         // Приводим запрос к нижнему регистру
@@ -265,7 +265,7 @@ public:
     void toggleAvailability()
     {
         int id;
-        cout << "Введите ID материала для изменения статуса: ";
+        cout << "Введите ID материала для изменения статуса : ";
         cin >> id;
 
         auto it = find_if(items.begin(), items.end(),
@@ -290,11 +290,11 @@ public:
     void addItemMenu()
     {
         int choice;
-        cout << "\nВыберите тип материала:\n"
+        cout << "\nВыберите тип материала :\n"
             << "1. Книга\n"
             << "2. Журнал\n"
             << "3. DVD\n"
-            << "Ваш выбор: ";
+            << "Ваш выбор : ";
         cin >> choice;
 
         switch (choice)
@@ -318,14 +318,14 @@ void clearScreen()
 // Главное меню
 void showMenu()
 {
-    cout << "\n========== СИСТЕМА УПРАВЛЕНИЯ БИБЛИОТЕКОЙ ==========\n"
+    cout << "\n========= СИСТЕМА УПРАВЛЕНИЯ БИБЛИОТЕКОЙ =========\n"
         << "1. Добавить новый материал\n"
         << "2. Удалить материал по ID\n"
         << "3. Найти материал по названию\n"
         << "4. Показать все материалы\n"
         << "5. Изменить статус доступности (выдать/вернуть)\n"
         << "0. Выход\n"
-        << "Ваш выбор: ";
+        << "Ваш выбор : ";
 }
 
 int main()
